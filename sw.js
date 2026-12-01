@@ -1,4 +1,4 @@
-const CACHE = "tree-tools-portal-v4";
+const CACHE = "tree-tools-portal-v5";
 const ASSETS = [
   "./",
   "./index.html",
