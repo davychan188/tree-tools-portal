@@ -48,7 +48,7 @@
   header h1 {
     font-size: 1.35rem;
     font-weight: 650;
-    margin-bottom: 0;
+    margin-bottom: 12px;
   }
   .search-wrap {
     position: relative;
@@ -67,164 +67,46 @@
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(26,127,55,.15);
   }
-  .header-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 14px;
-    margin-bottom: 12px;
-  }
-  header.landing-mode .header-row {
-    margin-bottom: 0;
-  }
-  header h1 {
-    font-size: 1.35rem;
-    font-weight: 650;
-    margin-bottom: 0;
-  }
-  #homeTitle.can-back {
-    cursor: pointer;
-  }
-  #homeTitle.can-back:hover {
-    color: var(--accent);
-  }
-  header.cat-HA #homeTitle.can-back:hover { color: var(--ha); }
-  header.cat-TAS #homeTitle.can-back:hover { color: var(--tas); }
-  .back-btn {
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #fff;
-    color: var(--text);
-    font-size: 0.88rem;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-  }
-  .back-btn:hover {
-    border-color: var(--accent);
-    background: var(--accent-light);
-  }
-  header.cat-HA .back-btn:hover {
-    border-color: var(--ha);
-    background: var(--ha-light);
-    color: var(--ha);
-  }
-  header.cat-TAS .back-btn:hover {
-    border-color: var(--tas);
-    background: var(--tas-light);
-    color: var(--tas);
-  }
-  .cat-label {
-    display: inline-block;
-    background: var(--accent-light);
-    color: var(--accent);
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 2px 10px;
-    border-radius: 99px;
-  }
-  header.cat-HA .cat-label {
-    background: var(--ha);
-    color: #fff;
-  }
-  header.cat-TAS .cat-label {
-    background: var(--tas);
-    color: #fff;
-  }
-  header.cat-HA {
-    border-bottom-color: var(--ha);
-    border-bottom-width: 3px;
-  }
-  header.cat-TAS {
-    border-bottom-color: var(--tas);
-    border-bottom-width: 3px;
-  }
-  header.cat-HA .search-wrap input:focus {
-    border-color: var(--ha);
-    box-shadow: 0 0 0 3px rgba(211, 84, 0, .18);
-  }
-  header.cat-TAS .search-wrap input:focus {
-    border-color: var(--tas);
-    box-shadow: 0 0 0 3px rgba(26, 127, 55, .15);
-  }
-  .hidden { display: none !important; }
-  .landing {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: calc(100vh - 180px);
-    padding: 32px 16px 48px;
-  }
-  .landing-prompt {
-    font-size: 1.15rem;
-    color: var(--muted);
-    font-weight: 500;
-    margin-bottom: 28px;
-  }
-  .choice-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    width: 100%;
-    max-width: 760px;
-  }
-  .choice-card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 240px;
-    padding: 40px 24px;
-    border: 2px solid transparent;
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    cursor: pointer;
-    font-family: inherit;
-    color: #fff;
-    font-size: 3rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-align: center;
-    transition: background .15s, box-shadow .15s, filter .15s;
-  }
-  .choice-card[data-choice="HA"] {
-    background: var(--ha);
-    border-color: var(--ha);
-  }
-  .choice-card[data-choice="TAS"] {
-    background: var(--tas);
-    border-color: var(--tas);
-  }
-  .choice-card:hover,
-  .choice-card:focus {
-    outline: none;
-    filter: brightness(0.95);
-  }
-  .choice-card[data-choice="HA"]:hover,
-  .choice-card[data-choice="HA"]:focus {
-    background: var(--ha-dark);
-    border-color: var(--ha-dark);
-    box-shadow: 0 0 0 4px rgba(211, 84, 0, .22);
-  }
-  .choice-card[data-choice="TAS"]:hover,
-  .choice-card[data-choice="TAS"]:focus {
-    background: var(--tas-dark);
-    border-color: var(--tas-dark);
-    box-shadow: 0 0 0 4px rgba(26, 127, 55, .22);
-  }
-  @media (max-width: 560px) {
-    .choice-grid { grid-template-columns: 1fr; max-width: 420px; }
-    .choice-card { min-height: 160px; font-size: 2.4rem; }
-  }
   main {
-    max-width: 960px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 20px 16px 40px;
   }
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .col {
+    min-width: 0;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .col-ha {
+    background: #fffaf6;
+    border-top: 4px solid var(--ha);
+  }
+  .col-tas {
+    background: #f6fbf7;
+    border-top: 4px solid var(--tas);
+  }
+  .col-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fff;
+    text-align: center;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .col-ha .col-heading { background: var(--ha); }
+  .col-tas .col-heading { background: var(--tas); }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: 1fr;
     gap: 16px;
   }
   .card {
@@ -247,14 +129,14 @@
   }
   .card .tag {
     display: inline-block;
-    background: var(--accent-light);
-    color: var(--accent);
     font-size: 0.72rem;
     font-weight: 600;
     padding: 2px 8px;
     border-radius: 99px;
     width: fit-content;
   }
+  .col-ha .tag { background: var(--ha-light); color: var(--ha); }
+  .col-tas .tag { background: var(--tas-light); color: var(--tas); }
   .card p {
     font-size: 0.88rem;
     color: var(--muted);
@@ -266,7 +148,6 @@
     justify-content: center;
     margin-top: 6px;
     padding: 8px 14px;
-    background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 6px;
@@ -276,7 +157,10 @@
     cursor: pointer;
     width: 100%;
   }
-  .card a:hover, .card button:hover { background: #166a2e; }
+  .col-ha .card a, .col-ha .card button { background: var(--ha); }
+  .col-ha .card a:hover, .col-ha .card button:hover { background: var(--ha-dark); }
+  .col-tas .card a, .col-tas .card button { background: var(--tas); }
+  .col-tas .card a:hover, .col-tas .card button:hover { background: var(--tas-dark); }
   .note {
     font-size: 0.78rem;
     color: #8b949e;
@@ -294,10 +178,10 @@
   }
   .detail.show { display: block; }
   .empty {
-    grid-column: 1 / -1;
     text-align: center;
     color: var(--muted);
-    padding: 40px 16px;
+    padding: 24px 12px;
+    font-size: 0.9rem;
   }
   footer {
     text-align: center;
@@ -305,29 +189,28 @@
     color: #8b949e;
     padding: 16px;
   }
+  @media (max-width: 800px) {
+    .columns { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<header class="landing-mode" id="header">
-  <div class="header-row">
-    <button type="button" id="backBtn" class="back-btn hidden">返回</button>
-    <h1 id="homeTitle">樹木工具統一入口</h1>
-    <span id="catLabel" class="cat-label hidden"></span>
-  </div>
-  <div class="search-wrap hidden" id="searchWrap">
+<header>
+  <h1>樹木工具統一入口</h1>
+  <div class="search-wrap">
     <input id="q" type="search" placeholder="搜尋工具名稱、關鍵字…">
   </div>
 </header>
 <main>
-  <div id="landing" class="landing">
-    <p class="landing-prompt">請選擇類別</p>
-    <div class="choice-grid">
-      <button type="button" class="choice-card" data-choice="HA">HA</button>
-      <button type="button" class="choice-card" data-choice="TAS">TAS</button>
-    </div>
-  </div>
-  <div id="browse" class="hidden">
-    <div class="grid" id="grid"></div>
+  <div class="columns">
+    <section class="col col-ha" aria-labelledby="ha-heading">
+      <h2 class="col-heading" id="ha-heading">HA</h2>
+      <div class="grid" id="grid-ha"></div>
+    </section>
+    <section class="col col-tas" aria-labelledby="tas-heading">
+      <h2 class="col-heading" id="tas-heading">TAS</h2>
+      <div class="grid" id="grid-tas"></div>
+    </section>
   </div>
 </main>
 <footer>雙擊或開啟此 HTML 即可使用 · 資料僅儲存在你的瀏覽器</footer>
@@ -383,6 +266,14 @@ const tools = [
     keywords: "裁相 cut-photo crop 相片 裁剪 EXIF 日期 時間 canon 框"
   },
   {
+    id: "whole-crown-compare",
+    name: "整棵樹與樹冠",
+    tag: "TAS",
+    desc: "把整棵樹（Whole view）同樹冠（Crown）大張平排放喺一齊，可按檔名編號自動配對，並喺樹冠相片加箭咀。匯出只含已加箭咀嘅原相。相片只留在瀏覽器。",
+    url: "https://davychan188.github.io/whole-crown-compare/?v=1.4.0",
+    keywords: "whole crown compare 整棵樹 樹冠 相片 對比 箭咀 whole view 配對 匯出 tas"
+  },
+  {
     id: "referral",
     name: "Referral Cases 對比",
     tag: "HA",
@@ -432,27 +323,12 @@ const tools = [
   }
 ];
 
-const grid = document.getElementById("grid");
+const gridHa = document.getElementById("grid-ha");
+const gridTas = document.getElementById("grid-tas");
 const q = document.getElementById("q");
-const header = document.getElementById("header");
-const landing = document.getElementById("landing");
-const browse = document.getElementById("browse");
-const searchWrap = document.getElementById("searchWrap");
-const backBtn = document.getElementById("backBtn");
-const homeTitle = document.getElementById("homeTitle");
-const catLabel = document.getElementById("catLabel");
-let category = null;
 
-function render(list) {
-  if (!list.length) {
-    const parts = [];
-    if (category) parts.push(category);
-    if (q.value.trim()) parts.push(q.value.trim());
-    const label = parts.join("／") || "條件";
-    grid.innerHTML = `<div class="empty">沒有符合「${label}」的工具</div>`;
-    return;
-  }
-  grid.innerHTML = list.map(t => `
+function cardHtml(t) {
+  return `
     <article class="card" data-id="${t.id}">
       <span class="tag">${t.tag}</span>
       <h2>${t.name}</h2>
@@ -463,7 +339,7 @@ function render(list) {
            <div class="detail" id="detail-${t.id}">${t.detail || ""}</div>`
       }
     </article>
-  `).join("");
+  `;
 }
 
 function toggleDetail(id) {
@@ -471,65 +347,28 @@ function toggleDetail(id) {
   if (el) el.classList.toggle("show");
 }
 
-function visibleTools() {
-  const s = q.value.trim().toLowerCase();
-  return tools.filter(t => {
-    if (!category || t.tag !== category) return false;
-    if (!s) return true;
-    return (t.name + " " + t.desc + " " + (t.keywords || "") + " " + (t.detail || "")).toLowerCase().includes(s);
-  });
+function matches(t, s) {
+  if (!s) return true;
+  return (t.name + " " + t.desc + " " + (t.keywords || "") + " " + (t.detail || "")).toLowerCase().includes(s);
+}
+
+function renderColumn(el, tag, list) {
+  if (!list.length) {
+    const qv = q.value.trim();
+    el.innerHTML = `<div class="empty">沒有符合「${qv || tag}」的工具</div>`;
+    return;
+  }
+  el.innerHTML = list.map(cardHtml).join("");
 }
 
 function filter() {
-  render(visibleTools());
+  const s = q.value.trim().toLowerCase();
+  renderColumn(gridHa, "HA", tools.filter(t => t.tag === "HA" && matches(t, s)));
+  renderColumn(gridTas, "TAS", tools.filter(t => t.tag === "TAS" && matches(t, s)));
 }
 
-function showLanding() {
-  category = null;
-  q.value = "";
-  landing.classList.remove("hidden");
-  browse.classList.add("hidden");
-  searchWrap.classList.add("hidden");
-  backBtn.classList.add("hidden");
-  catLabel.classList.add("hidden");
-  catLabel.textContent = "";
-  homeTitle.classList.remove("can-back");
-  header.classList.add("landing-mode");
-  header.classList.remove("cat-HA", "cat-TAS");
-  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-}
-
-function showCategory(cat) {
-  if (cat !== "HA" && cat !== "TAS") return showLanding();
-  category = cat;
-  landing.classList.add("hidden");
-  browse.classList.remove("hidden");
-  searchWrap.classList.remove("hidden");
-  backBtn.classList.remove("hidden");
-  catLabel.textContent = cat;
-  catLabel.classList.remove("hidden");
-  homeTitle.classList.add("can-back");
-  header.classList.remove("landing-mode");
-  header.classList.toggle("cat-HA", cat === "HA");
-  header.classList.toggle("cat-TAS", cat === "TAS");
-  filter();
-  const hash = "#" + cat;
-  if (location.hash !== hash) history.replaceState(null, "", hash);
-}
-
-landing.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-choice]");
-  if (btn) showCategory(btn.getAttribute("data-choice"));
-});
-backBtn.addEventListener("click", showLanding);
-homeTitle.addEventListener("click", () => {
-  if (category) showLanding();
-});
 q.addEventListener("input", filter);
-
-const initial = location.hash.replace("#", "");
-if (initial === "HA" || initial === "TAS") showCategory(initial);
-else showLanding();
+filter();
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js");
