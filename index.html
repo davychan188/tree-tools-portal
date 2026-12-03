@@ -61,6 +61,36 @@
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(26,127,55,.15);
   }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    background: #fff;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .filter-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .filter-btn.active:hover {
+    background: #166a2e;
+    border-color: #166a2e;
+  }
   main {
     max-width: 960px;
     margin: 0 auto;
@@ -154,6 +184,11 @@
 <body>
 <header>
   <h1>樹木工具統一入口</h1>
+  <div class="filters" id="filters" role="group" aria-label="工具類別">
+    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
+    <button type="button" class="filter-btn" data-filter="HA" aria-pressed="false">HA</button>
+    <button type="button" class="filter-btn" data-filter="TAS" aria-pressed="false">TAS</button>
+  </div>
   <div class="search-wrap">
     <input id="q" type="search" placeholder="搜尋工具名稱、關鍵字…" autofocus>
   </div>
@@ -172,6 +207,14 @@ const tools = [
     desc: "樹木盤點 Excel 自動檢查／年份對比。單檔檢查或舊年 vs 新年對比，可下載 Excel summary。",
     url: "https://davychan188.github.io/tree-inventory-check/",
     keywords: "tram checking inventory excel 對比 檢查 盤點"
+  },
+  {
+    id: "ha-tram-field",
+    name: "HA TRAM",
+    tag: "HA",
+    desc: "匯入 Form 1／Tree Inventory Record Excel，方便現場檢查同修改。每頁 10 項，撳 # 標記完成，改動會標示，匯出只含有改動的列。資料只在瀏覽器處理。",
+    url: "https://davychan188.github.io/ha-tram/?v=2",
+    keywords: "ha tram form 1 form1 tree inventory record excel 現場 匯入 匯出 改動 ipad pencil 房屋署"
   },
   {
     id: "ha-audit",
@@ -257,10 +300,16 @@ const tools = [
 
 const grid = document.getElementById("grid");
 const q = document.getElementById("q");
+const filtersEl = document.getElementById("filters");
+let category = "all";
 
 function render(list) {
   if (!list.length) {
-    grid.innerHTML = `<div class="empty">沒有符合「${q.value.trim()}」的工具</div>`;
+    const parts = [];
+    if (category !== "all") parts.push(category);
+    if (q.value.trim()) parts.push(q.value.trim());
+    const label = parts.join("／") || "條件";
+    grid.innerHTML = `<div class="empty">沒有符合「${label}」的工具</div>`;
     return;
   }
   grid.innerHTML = list.map(t => `
@@ -282,14 +331,30 @@ function toggleDetail(id) {
   if (el) el.classList.toggle("show");
 }
 
-function filter() {
+function visibleTools() {
   const s = q.value.trim().toLowerCase();
-  if (!s) return render(tools);
-  const hit = tools.filter(t =>
-    (t.name + " " + t.desc + " " + (t.keywords || "") + " " + (t.detail || "")).toLowerCase().includes(s)
-  );
-  render(hit);
+  return tools.filter(t => {
+    if (category !== "all" && t.tag !== category) return false;
+    if (!s) return true;
+    return (t.name + " " + t.desc + " " + (t.keywords || "") + " " + (t.detail || "")).toLowerCase().includes(s);
+  });
 }
+
+function filter() {
+  render(visibleTools());
+}
+
+filtersEl.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-filter]");
+  if (!btn) return;
+  category = btn.getAttribute("data-filter");
+  filtersEl.querySelectorAll(".filter-btn").forEach((b) => {
+    const on = b === btn;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  filter();
+});
 
 q.addEventListener("input", filter);
 render(tools);
