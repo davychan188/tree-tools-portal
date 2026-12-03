@@ -42,7 +42,7 @@
   header h1 {
     font-size: 1.35rem;
     font-weight: 650;
-    margin-bottom: 12px;
+    margin-bottom: 0;
   }
   .search-wrap {
     position: relative;
@@ -61,16 +61,31 @@
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(26,127,55,.15);
   }
-  .filters {
+  .header-row {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px 14px;
     margin-bottom: 12px;
   }
-  .filter-btn {
-    padding: 6px 14px;
+  header.landing-mode .header-row {
+    margin-bottom: 0;
+  }
+  header h1 {
+    font-size: 1.35rem;
+    font-weight: 650;
+    margin-bottom: 0;
+  }
+  #homeTitle.can-back {
+    cursor: pointer;
+  }
+  #homeTitle.can-back:hover {
+    color: var(--accent);
+  }
+  .back-btn {
+    padding: 6px 12px;
     border: 1px solid var(--border);
-    border-radius: 99px;
+    border-radius: 8px;
     background: #fff;
     color: var(--text);
     font-size: 0.88rem;
@@ -78,18 +93,70 @@
     font-family: inherit;
     cursor: pointer;
   }
-  .filter-btn:hover {
+  .back-btn:hover {
     border-color: var(--accent);
     background: var(--accent-light);
   }
-  .filter-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+  .cat-label {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 99px;
   }
-  .filter-btn.active:hover {
-    background: #166a2e;
-    border-color: #166a2e;
+  .hidden { display: none !important; }
+  .landing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 180px);
+    padding: 32px 16px 48px;
+  }
+  .landing-prompt {
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+    max-width: 760px;
+  }
+  .choice-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    padding: 40px 24px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--accent);
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .choice-card:hover,
+  .choice-card:focus {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    box-shadow: 0 0 0 4px rgba(26,127,55,.15);
+    outline: none;
+  }
+  @media (max-width: 560px) {
+    .choice-grid { grid-template-columns: 1fr; max-width: 420px; }
+    .choice-card { min-height: 160px; font-size: 2.4rem; }
   }
   main {
     max-width: 960px;
@@ -182,19 +249,27 @@
 </style>
 </head>
 <body>
-<header>
-  <h1>樹木工具統一入口</h1>
-  <div class="filters" id="filters" role="group" aria-label="工具類別">
-    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
-    <button type="button" class="filter-btn" data-filter="HA" aria-pressed="false">HA</button>
-    <button type="button" class="filter-btn" data-filter="TAS" aria-pressed="false">TAS</button>
+<header class="landing-mode" id="header">
+  <div class="header-row">
+    <button type="button" id="backBtn" class="back-btn hidden">返回</button>
+    <h1 id="homeTitle">樹木工具統一入口</h1>
+    <span id="catLabel" class="cat-label hidden"></span>
   </div>
-  <div class="search-wrap">
-    <input id="q" type="search" placeholder="搜尋工具名稱、關鍵字…" autofocus>
+  <div class="search-wrap hidden" id="searchWrap">
+    <input id="q" type="search" placeholder="搜尋工具名稱、關鍵字…">
   </div>
 </header>
 <main>
-  <div class="grid" id="grid"></div>
+  <div id="landing" class="landing">
+    <p class="landing-prompt">請選擇類別</p>
+    <div class="choice-grid">
+      <button type="button" class="choice-card" data-choice="HA">HA</button>
+      <button type="button" class="choice-card" data-choice="TAS">TAS</button>
+    </div>
+  </div>
+  <div id="browse" class="hidden">
+    <div class="grid" id="grid"></div>
+  </div>
 </main>
 <footer>雙擊或開啟此 HTML 即可使用 · 資料僅儲存在你的瀏覽器</footer>
 
@@ -300,13 +375,19 @@ const tools = [
 
 const grid = document.getElementById("grid");
 const q = document.getElementById("q");
-const filtersEl = document.getElementById("filters");
-let category = "all";
+const header = document.getElementById("header");
+const landing = document.getElementById("landing");
+const browse = document.getElementById("browse");
+const searchWrap = document.getElementById("searchWrap");
+const backBtn = document.getElementById("backBtn");
+const homeTitle = document.getElementById("homeTitle");
+const catLabel = document.getElementById("catLabel");
+let category = null;
 
 function render(list) {
   if (!list.length) {
     const parts = [];
-    if (category !== "all") parts.push(category);
+    if (category) parts.push(category);
     if (q.value.trim()) parts.push(q.value.trim());
     const label = parts.join("／") || "條件";
     grid.innerHTML = `<div class="empty">沒有符合「${label}」的工具</div>`;
@@ -334,7 +415,7 @@ function toggleDetail(id) {
 function visibleTools() {
   const s = q.value.trim().toLowerCase();
   return tools.filter(t => {
-    if (category !== "all" && t.tag !== category) return false;
+    if (!category || t.tag !== category) return false;
     if (!s) return true;
     return (t.name + " " + t.desc + " " + (t.keywords || "") + " " + (t.detail || "")).toLowerCase().includes(s);
   });
@@ -344,20 +425,49 @@ function filter() {
   render(visibleTools());
 }
 
-filtersEl.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-filter]");
-  if (!btn) return;
-  category = btn.getAttribute("data-filter");
-  filtersEl.querySelectorAll(".filter-btn").forEach((b) => {
-    const on = b === btn;
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-pressed", on ? "true" : "false");
-  });
-  filter();
-});
+function showLanding() {
+  category = null;
+  q.value = "";
+  landing.classList.remove("hidden");
+  browse.classList.add("hidden");
+  searchWrap.classList.add("hidden");
+  backBtn.classList.add("hidden");
+  catLabel.classList.add("hidden");
+  catLabel.textContent = "";
+  homeTitle.classList.remove("can-back");
+  header.classList.add("landing-mode");
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+}
 
+function showCategory(cat) {
+  if (cat !== "HA" && cat !== "TAS") return showLanding();
+  category = cat;
+  landing.classList.add("hidden");
+  browse.classList.remove("hidden");
+  searchWrap.classList.remove("hidden");
+  backBtn.classList.remove("hidden");
+  catLabel.textContent = cat;
+  catLabel.classList.remove("hidden");
+  homeTitle.classList.add("can-back");
+  header.classList.remove("landing-mode");
+  filter();
+  const hash = "#" + cat;
+  if (location.hash !== hash) history.replaceState(null, "", hash);
+}
+
+landing.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-choice]");
+  if (btn) showCategory(btn.getAttribute("data-choice"));
+});
+backBtn.addEventListener("click", showLanding);
+homeTitle.addEventListener("click", () => {
+  if (category) showLanding();
+});
 q.addEventListener("input", filter);
-render(tools);
+
+const initial = location.hash.replace("#", "");
+if (initial === "HA" || initial === "TAS") showCategory(initial);
+else showLanding();
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js");

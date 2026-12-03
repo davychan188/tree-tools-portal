@@ -4,7 +4,7 @@
 
 開啟：[https://davychan188.github.io/tree-tools-portal/](https://davychan188.github.io/tree-tools-portal/)
 
-頁面可按 **HA** 或 **TAS** 篩選，亦可睇全部工具。
+一入去先揀 **HA** 或 **TAS** 兩個大選擇，再睇該類工具。可撳「返回」或標題返回再揀另一類。
 
 網上工具：
 
