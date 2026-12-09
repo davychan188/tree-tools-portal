@@ -348,7 +348,6 @@ function cardHtml(t) {
     <article class="card" data-id="${t.id}">
       <span class="tag">${t.tag}</span>
       <h2>${t.name}</h2>
-      <p>${t.desc}</p>
       ${t.url
         ? `<a href="${t.url}" target="_blank" rel="noopener">開啟工具</a>`
         : `<button onclick="toggleDetail('${t.id}')">查看說明</button>
