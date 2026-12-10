@@ -100,20 +100,31 @@
   }
   .col-ha .col-heading { background: var(--ha); }
   .col-tas .col-heading { background: var(--tas); }
-  .grid {
+  .board {
     flex: 1 1 auto;
+    min-width: 0;
     min-height: 0;
+    container-type: size;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .grid {
+    width: min(100cqw, 100cqh);
+    height: min(100cqw, 100cqh);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: auto;
-    align-content: center;
-    gap: 8px;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .slot {
+    min-width: 0;
+    min-height: 0;
+    container-type: inline-size;
   }
   a.card {
-    aspect-ratio: 1 / 1;
     width: 100%;
-    justify-self: stretch;
-    align-self: center;
+    height: 100%;
     color: #fff;
     border-radius: 14px;
     display: flex;
@@ -124,15 +135,19 @@
     padding: 8px;
     min-width: 0;
     min-height: 0;
+    overflow: hidden;
   }
   .col-ha a.card { background: var(--ha); }
   .col-tas a.card { background: var(--tas); }
   .col-ha a.card:hover { background: var(--ha-dark); }
   .col-tas a.card:hover { background: var(--tas-dark); }
   a.card h2 {
-    font-size: clamp(0.72rem, 1.7vh, 1.2rem);
+    font-size: clamp(0.58rem, 11cqw, 1.15rem);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
   }
   .empty { color: var(--muted); text-align: center; padding: 12px; }
   footer {
@@ -142,26 +157,18 @@
     color: #8b949e;
     padding: 4px 12px 6px;
   }
-  /* iPad portrait and phones: keep left HA / right TAS, two square tiles across each side */
-  @media (max-aspect-ratio: 1/1) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: auto;
-      align-content: start;
-    }
-    a.card { width: 100%; }
-  }
+  /* Keep three columns of separate square tiles inside HA and TAS, including iPad portrait */
   @media (max-width: 560px) {
     body { height: auto; overflow: auto; }
     main { display: block; }
     .columns { grid-template-columns: 1fr; }
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: none;
-      grid-auto-rows: auto;
+    .board {
+      container-type: inline-size;
+      display: block;
     }
-    a.card {
+    .grid {
       width: 100%;
+      height: auto;
       aspect-ratio: 1 / 1;
     }
   }
@@ -178,11 +185,11 @@
   <div class="columns">
     <section class="col col-ha" aria-labelledby="ha-heading">
       <h2 class="col-heading" id="ha-heading">HA</h2>
-      <div class="grid" id="grid-ha"></div>
+      <div class="board"><div class="grid" id="grid-ha"></div></div>
     </section>
     <section class="col col-tas" aria-labelledby="tas-heading">
       <h2 class="col-heading" id="tas-heading">TAS</h2>
-      <div class="grid" id="grid-tas"></div>
+      <div class="board"><div class="grid" id="grid-tas"></div></div>
     </section>
   </div>
 </main>
@@ -232,6 +239,8 @@ const tools = [
   },
   {
     id: "photo-check",
+    col: 1,
+    row: 3,
     name: "四張相片完整性對比",
     tag: "TAS",
     desc: "檢查樹木四張相片（正面／側面／全貌／樹幹）是否齊全。",
@@ -240,6 +249,8 @@ const tools = [
   },
   {
     id: "cut-photo",
+    col: 1,
+    row: 2,
     name: "裁相",
     tag: "TAS",
     desc: "批量裁剪相片，並把原本 EXIF 拍攝日期時間以 Canon 格式印返去已裁相片上。可固定原圖比例框，原檔不會被改。",
@@ -248,6 +259,8 @@ const tools = [
   },
   {
     id: "whole-crown-compare",
+    col: 2,
+    row: 2,
     name: "整棵樹與樹冠",
     tag: "TAS",
     desc: "把整棵樹（Whole view）同樹冠（Crown）大張平排放喺一齊，可按檔名編號自動配對，並喺樹冠相片加箭咀。匯出只含已加箭咀嘅原相。相片只留在瀏覽器。",
@@ -272,6 +285,8 @@ const tools = [
   },
   {
     id: "schedule-to-form1",
+    col: 2,
+    row: 1,
     name: "Schedule to Form 1",
     tag: "TAS",
     desc: "由有 Zone / TRMZ 的 Tree Assessment Schedule 產生 Section 4 / 5 / 6 及 Form 1 Table A。檔案只在瀏覽器處理，可列印或存 PDF。",
@@ -280,6 +295,8 @@ const tools = [
   },
   {
     id: "field-tree-schedule",
+    col: 1,
+    row: 1,
     name: "Tree Assessment Schedule",
     tag: "TAS",
     desc: "離線記錄場地樹木評估表（Batch、Tree No.、品種、H / S / DBH、Remarks、Recommendation），可匯出 Excel。支援九宮格輸入及 TMO 品種搜尋。",
@@ -288,6 +305,8 @@ const tools = [
   },
   {
     id: "tree-assessment-calculator",
+    col: 2,
+    row: 3,
     name: "Tree Assessment Defect Calculator",
     tag: "TAS",
     desc: "上傳 Tree Assessment Schedule Excel，根據官方缺陷名單由 Remarks 自動計算 Form / Health / Structure 及 Suitability Remarks 代碼，並同原本評分對照。資料只在瀏覽器處理，可匯出更新後的 Excel。",
@@ -296,6 +315,8 @@ const tools = [
   },
   {
     id: "tree-area-classifier",
+    col: 3,
+    row: 2,
     name: "樹木區域自動分類工具",
     tag: "TAS",
     desc: "用 DXF、GeoPackage 或 CSV 區域，將樹木座標自動分到 Tree Group。可預覽地圖、搜尋組號或樹號，並匯出 CSV、KML、GPKG。檔案只在瀏覽器處理。",
@@ -304,6 +325,8 @@ const tools = [
   },
   {
     id: "tree-survey-checker",
+    col: 3,
+    row: 1,
     name: "Tree Survey Data Checker",
     tag: "TAS",
     desc: "檢查 Tree Assessment Schedule (Excel)、Cover Report (Word) 與相片檔名清單是否一致。包括 Batch 核對、Remark vs 相片逐項比對、英文錯字（可揀選類型）、Word 表格逐行對比及缺少基本相片。",
@@ -317,10 +340,15 @@ const gridTas = document.getElementById("grid-tas");
 const q = document.getElementById("q");
 
 function cardHtml(t) {
+  const pos = (t.col && t.row)
+    ? ` style="grid-column:${t.col};grid-row:${t.row}"`
+    : "";
   return `
-    <a class="card" data-id="${t.id}" href="${t.url}" target="_blank" rel="noopener">
-      <h2>${t.name}</h2>
-    </a>
+    <div class="slot"${pos}>
+      <a class="card" data-id="${t.id}" href="${t.url}" target="_blank" rel="noopener">
+        <h2>${t.name}</h2>
+      </a>
+    </div>
   `;
 }
 
